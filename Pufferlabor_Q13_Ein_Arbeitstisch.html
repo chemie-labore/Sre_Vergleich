@@ -1,0 +1,1019 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#173c40">
+<title>Drei Lösungen im Vergleich · Chemielabor</title>
+<style>:root{color-scheme:light;--navy:#183e42;--ink:#203b43;--teal:#12655f;--muted:#4d666d;--line:#cbdad8;--paper:#fff;--pale:#e9f1ee;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#f3f6f4;font-size:16px}
+*{box-sizing:border-box}body{margin:0}.icons{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}button:disabled{cursor:default}
+button:focus-visible,summary:focus-visible{outline:3px solid #a85c14;outline-offset:3px}
+button svg,.brandmark svg,.indicator svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{width:min(1200px,calc(100% - 52px));margin:auto}
+.mast{border-bottom:1px solid var(--line);background:#fbfdfb}.bar,.head-actions,.brand,.quiet,.indicator,.dialog-head,.dialog-actions{display:flex;align-items:center}
+.bar{min-height:59px;justify-content:space-between;gap:12px}.brand{gap:10px;font-size:20px;font-weight:690;letter-spacing:-.055em}
+.brandmark{display:grid;place-items:center;border-radius:10px;width:34px;height:34px;color:#fff;background:var(--navy)}.brandmark svg{width:23px;height:23px}
+.head-actions{gap:7px}.quiet,.close{border:1px solid var(--line);background:#fff;border-radius:8px;font-weight:620;font-size:14px;min-height:42px;padding:8px 12px;gap:7px}
+.quiet:hover,.close:hover{background:#eaf2ef}.quiet svg{width:17px;height:17px}
+main{padding:clamp(16px,3.1vh,34px) 0 18px}.intro h1{margin:0;font:500 clamp(34px,3.9vw,57px)/1.04 Georgia,"Times New Roman",serif;letter-spacing:-.048em;color:#163b3e}.intro p{margin:7px 0 0;color:var(--muted);font-size:clamp(14px,1.32vw,17px);line-height:1.42}
+.dishes{margin:clamp(12px,2.4vh,24px) 0 13px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.dish-tab{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;gap:4px;min-height:62px;padding:11px 16px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.dish-tab:hover{border-color:#78a59d}.dish-tab small,.subhead{font-size:10.5px;line-height:1.25;font-weight:700;letter-spacing:.095em;text-transform:uppercase;color:var(--muted)}
+.dish-tab strong{font-size:clamp(15px,1.5vw,21px);line-height:1.14;font-weight:630;letter-spacing:-.025em}.dish-tab[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}.dish-tab[aria-pressed=true] small{color:#c3e2dc}
+.labor{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,30%);gap:14px;align-items:start}.left-column{min-width:0;display:grid;gap:10px}.station,.control{border:1px solid var(--line);background:var(--paper);border-radius:14px;min-width:0}
+.station{overflow:hidden}.station-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 18px;border-bottom:1px solid #dbe6df}.station-head h2{font:500 clamp(23px,2vw,32px)/1.15 Georgia,"Times New Roman",serif;letter-spacing:-.043em;margin:3px 0 0}
+.indicator{gap:8px;font-size:12px;color:#45625f;line-height:1.35}.indicator svg{width:19px;color:#277066}.field-summary{border-top:1px solid #dbe6df;display:grid;grid-template-columns:repeat(3,1fr);padding:10px 4px;background:#fcfdfb}.field-summary>div{padding:0 clamp(6px,1.15vw,16px)}.field-summary>div+div{border-left:1px solid #dbe6df}.field-summary span,.field-summary strong{display:block}.field-summary span{font-size:12px;color:var(--muted);line-height:1.35}.field-summary strong{font-size:14px;line-height:1.35;margin-top:3px;font-weight:650;font-variant-numeric:tabular-nums}
+.control{padding:clamp(13px,1.6vw,21px)}.control h2{font-size:21px;letter-spacing:-.046em;margin:0 0 11px}.phases{display:flex;gap:3px;padding:3px;border:1px solid #dae4de;border-radius:8px;background:#eef3ef}.phases button{flex:1;border:1px solid transparent;border-radius:5px;background:transparent;color:#526760;min-height:38px;font-weight:660;font-size:14px}.phases button[aria-pressed=true]{background:#fff;color:#214e43;border-color:#c9d9d1;box-shadow:0 1px 2px #1f492814}
+#task{font-size:14px;line-height:1.4;margin:11px 0 14px}.toolbox{border-top:1px solid #d8e2db;padding-top:12px}.tool-line,.tool-info{display:flex;align-items:baseline;justify-content:space-between;gap:6px}.tool-line h3{margin:4px 0 0;font-size:20px;letter-spacing:-.035em}.tool-line>span{font-size:13px;font-weight:660;color:#386459;font-variant-numeric:tabular-nums}.gauge{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin:9px 0 10px}.gauge b{height:5px;background:#e2ebe5;border-radius:3px}.gauge b.filled{background:#367d6a}.tool-info{display:grid;grid-template-columns:auto 1fr;align-items:start;font-size:13px;line-height:1.35;column-gap:7px;row-gap:4px;color:var(--muted)}.tool-info strong{text-align:right;color:var(--ink);font-weight:590}
+.primary{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:44px;border-radius:8px;font-size:14px;font-weight:655;padding:9px 7px}
+.primary{background:#14635b;border:1px solid #14635b;color:white}.primary:enabled:hover{background:#0d534c}.primary:disabled{background:#e6ede9;border-color:#d6e0da;color:#5f726b}#action{margin-top:13px}
+.operation{font-size:13px;line-height:1.4;margin:10px 0 0;color:#3e5d52;border-left:3px solid #a9cbb6;padding:2px 0 2px 9px}.operation.warn{color:#843e2c;border-color:#d48a65}
+dialog{width:min(520px,calc(100% - 24px));max-height:87dvh;padding:0;border:1px solid #c7d8cf;background:#fff;color:var(--ink);border-radius:14px;box-shadow:0 18px 70px #143d3833}
+dialog::backdrop{background:#153b42a6}.dialog-box{padding:22px}.dialog-head{justify-content:space-between;gap:8px}.dialog-head h2{font:500 30px/1.1 Georgia,serif;margin:0;letter-spacing:-.04em}.close{line-height:0;padding:7px}.close svg{width:18px;height:18px}
+dialog p,dialog ol{font-size:15px;line-height:1.5}dialog ol{padding-left:21px}dialog li{padding-left:2px;margin:7px 0}dialog h3{font-size:17px;margin-bottom:0}dialog h3+p{margin-top:4px}.dialog-actions{justify-content:flex-end;gap:7px}.dialog-actions button{width:auto;padding:9px 14px}
+@media(min-width:900px) and (max-height:820px){main{padding-top:12px}.intro h1{font-size:38px}.bar{min-height:49px}.dishes{margin:10px 0}.dish-tab{min-height:50px;padding:6px 13px}.station-head{padding:8px 15px}.control{padding:13px}.field-summary{padding-block:6px}}
+@media(max-width:1000px){.wrap{width:calc(100% - 28px)}.labor{gap:10px;grid-template-columns:minmax(0,1fr) minmax(234px,29%)}.station-head{padding:10px 12px}.indicator{font-size:11.5px}.control{padding:12px}.dish-tab{padding:8px 11px}.field-summary span{font-size:11.5px}.field-summary strong{font-size:13px}}
+@media(max-width:880px){.labor{grid-template-columns:minmax(0,1fr)}.left-column{display:contents}.station{grid-row:1}.control{grid-row:2}.control{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:20px;align-items:start}.control h2,.phases,#task,.operation{grid-column:1}.toolbox{grid-row:1/5;grid-column:2;border-top:0;border-left:1px solid #d8e2db;padding:0 0 0 16px}.control h2{margin-bottom:7px}.control .operation{margin-top:0}.dishes{margin:12px 0 9px}.dish-tab{min-height:56px}.dish-tab strong{font-size:15px}.intro h1{font-size:37px}.bar{min-height:50px}}
+@media(max-width:460px){.wrap{width:calc(100% - 18px)}.intro h1{font-size:32px}.intro p{font-size:14px}.brand{font-size:18px;gap:6px}.quiet{font-size:13px;padding:6px 8px}.head-actions{gap:3px}.head-actions #reset span{display:none}#reset{width:42px;justify-content:center}.dishes{gap:4px}.dish-tab{padding:6px 7px;min-height:58px}.dish-tab small{font-size:9px}.dish-tab strong{font-size:13px}.station-head{padding:8px;gap:4px}.station-head h2{font-size:22px}.indicator{font-size:10px;gap:4px}.indicator svg{width:13px}.control{column-gap:10px}.control .toolbox{padding-left:9px}.control .phases{flex-wrap:wrap}.phases button{min-width:58px;padding:3px;font-size:12px}.tool-info{font-size:12px}.tool-line{flex-wrap:wrap}.tool-line h3{font-size:17px}.tool-line>span{font-size:12px}.control h2{font-size:18px}#task{font-size:13px}.field-summary span{font-size:10.5px}.field-summary strong{font-size:12px}.control .operation{font-size:12px}}
+
+.brand small{display:block;margin-top:1px;font-size:10px;line-height:1.3;font-weight:660;letter-spacing:.09em;color:var(--muted)}
+
+.mast .bar{display:grid;grid-template-columns:auto minmax(220px,560px) auto;gap:clamp(10px,2vw,28px);padding-block:5px}
+#glasbert{min-width:0}
+@media(max-width:760px){.mast .bar{grid-template-columns:1fr auto;gap:3px 10px;padding-block:4px}.mast .head-actions{grid-column:2;grid-row:1}.mast #glasbert{grid-column:1/-1;grid-row:2}.mast .buffer-glasbert{grid-template-columns:58px minmax(0,1fr)}.mast .gb-face svg{height:50px;width:58px}.mast .gb-bubble{padding:7px 10px}.dishes{margin-top:8px}}
+</style>
+</head>
+<body>
+<svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="flask" viewBox="0 0 24 24"><path d="M8.5 3h7M10 3v6l-6.5 10A1.3 1.3 0 0 0 4.6 21h14.8a1.3 1.3 0 0 0 1.1-2L14 9V3"/><path d="M7.1 14.5c2.8-1.2 6.3 1.5 9.8-.1"/><circle cx="10" cy="17.6" r=".6"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6c-3.1-2.3-6.1-2.5-9-1.4v14c3.2-1.1 6.1-.9 9 1.1 2.9-2 5.8-2.2 9-1.1v-14C18.1 3.5 15.1 3.7 12 6Zm0 0v13"/></symbol>
+<symbol id="reset-icon" viewBox="0 0 24 24"><path d="M4 5v5h5M4.5 9.5A8 8 0 1 1 4.7 16"/></symbol>
+<symbol id="drop" viewBox="0 0 24 24"><path d="M12 2.8c-2.2 3.8-7 8.9-7 12.4a7 7 0 1 0 14 0c0-3.5-4.8-8.6-7-12.4Z"/><path d="M9 15.7a3.1 3.1 0 0 0 2.6 2.9"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+<symbol id="wash" viewBox="0 0 24 24"><path d="M15.1 3.3c-1.2 2-3.8 4.8-3.8 6.7a3.8 3.8 0 0 0 7.6 0c0-1.9-2.6-4.7-3.8-6.7ZM2 16.5c3-3 5.7 3 9 0 3.3-3 6 3 11 0M2 21c3-3 5.7 3 9 0 3.3-3 6 3 11 0"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+</defs></svg>
+<header class="mast"><div class="wrap bar">
+<div class="brand"><span class="brandmark"><svg aria-hidden="true"><use href="#flask"/></svg></span><div>Chemielabor<small>Q13 · gA</small></div></div>
+<aside id="glasbert" aria-label="Glasbert"></aside>
+<div class="head-actions"><button id="guide" class="quiet"><svg><use href="#book"/></svg>Anleitung</button><button id="reset" class="quiet" title="Aktuelle Schale neu ansetzen"><svg><use href="#reset-icon"/></svg><span>Neu ansetzen</span></button></div>
+</div></header>
+<main class="wrap">
+<noscript><p>Öffne diese HTML-Datei in einem Browser mit aktiviertem JavaScript, um mit Glasbert zu experimentieren.</p></noscript>
+<div class="intro"><h1>Drei Lösungen im Vergleich</h1><p>Untersuche, wie die drei Lösungen auf die Zugabe von Salzsäure und Natriumhydroxid-Lösung reagieren.</p></div>
+<nav class="dishes" aria-label="Petrischale auswählen">
+<button class="dish-tab" type="button" data-index="0" aria-pressed="true"><small>Versuch 1</small><strong>Essigsäure</strong></button>
+<button class="dish-tab" type="button" data-index="1" aria-pressed="false"><small>Versuch 2</small><strong>Natriumacetat</strong></button>
+<button class="dish-tab" type="button" data-index="2" aria-pressed="false"><small>Versuch 3</small><strong>Essigsäure und Acetat</strong></button>
+</nav>
+<div class="labor">
+<div class="left-column">
+<section class="station" aria-labelledby="station-title"><div class="station-head"><div><div class="subhead" id="station-id">Petrischale 1</div><h2 id="station-title">Essigsäure-Lösung</h2></div><div class="indicator"><svg aria-hidden="true"><use href="#drop"/></svg><span>2 Tropfen Universalindikator<br>je Feld · bereits enthalten</span></div></div>
+<div id="bench"></div>
+<div class="field-summary" aria-label="Zugaben in diesem Versuchsteil">
+<div><span>Oben · Vergleich</span><strong>Ohne Zugabe</strong></div>
+<div><span id="left-label">Links unten</span><strong id="left-amount">0 / 5 Tropfen</strong></div>
+<div><span id="right-label">Rechts unten</span><strong id="right-amount">0 / 5 Tropfen</strong></div>
+</div></section>
+</div>
+<section class="control" aria-labelledby="control-title">
+<h2 id="control-title">Durchführung</h2>
+<div class="phases" role="group" aria-label="Versuchsteil"><button type="button" data-phase="A" aria-pressed="true">A · Tropfen</button><button type="button" data-phase="B" aria-pressed="false">B · Volumen</button></div>
+<p id="task"></p>
+<div class="toolbox"><div class="subhead">Werkzeug</div><div class="tool-line"><h3 id="toolname">Tropfpipette</h3><span id="volume">leer</span></div>
+<div class="gauge" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></div>
+<div class="tool-info"><span>Inhalt</span><strong id="content">–</strong><span>Position</span><strong id="position">Werkzeugablage</strong></div>
+<button class="primary" id="action" type="button"><svg aria-hidden="true"><use href="#drop"/></svg><span id="action-label">Flasche wählen</span></button>
+</div>
+<p id="operation" class="operation" role="status" aria-live="polite"></p>
+</section></div>
+</main>
+<dialog id="guide-dialog" aria-labelledby="guide-title"><div class="dialog-box"><div class="dialog-head"><h2 id="guide-title">Versuchsanleitung</h2><button class="close" data-close aria-label="Schließen"><svg><use href="#x"/></svg></button></div>
+<p>Jede der drei vorbereiteten Petrischalen enthält in allen drei Feldern dieselbe Ausgangslösung und je zwei Tropfen Universalindikator.</p>
+<ol><li><b>Ausgangslösung beobachten.</b> Wähle die Schale mit Essigsäure, Natriumacetat oder dem Essigsäure-Acetat-Gemisch. Das obere Feld bleibt während des gesamten Versuchs ohne Zugabe.</li>
+<li><b>Teil A.</b> Gib in eines der unteren Felder fünf Tropfen salzsaure Lösung und in das andere fünf Tropfen Natriumhydroxid-Lösung. Vergleiche alle drei Felder.</li>
+<li><b>Teil B.</b> Gib jeweils weitere 2,5 mL der zugeordneten Lösung in dieselben Felder. Dosiere in Schritten von 0,5 mL und beobachte die Proben während der Zugabe.</li></ol>
+<h3>Pipette bedienen</h3><p>Ziehe die Pipette mit dem Finger oder der Maus zum Flaschenhals. Du kannst Flaschen und Felder auch antippen. Tippe erneut auf die Flasche, um die Lösung aufzuziehen. Richte die Spitze auf ein unteres Feld. Mit jedem weiteren Tipp gibst du einen Tropfen oder 0,5 mL ab. Du kannst dafür auch die Schaltfläche am Werkzeug benutzen.</p>
+<h3>Pipette vor dem Reagenzwechsel spülen</h3><ol>
+<li>Entleere verbliebene Reagenzlösung in den Behälter für Flüssigabfall.</li>
+<li>Tippe auf die Spritzflasche. Destilliertes Wasser fließt aus dem Auslauf in die Spülschale.</li>
+<li>Führe die leere Pipette zur Spülschale. Tippe auf die Schale, sobald die Spitze dort ist, um das Wasser aufzuziehen.</li>
+<li>Führe die Pipette zum Flüssigabfall und tippe auf den Behälter, um sie zu entleeren. Anschließend kannst du das andere Reagenz aufziehen.</li></ol>
+<button class="primary" data-close>Zum Versuch <svg><use href="#arrow"/></svg></button></div></dialog>
+<dialog id="reset-dialog" aria-labelledby="reset-title"><div class="dialog-box"><div class="dialog-head"><h2 id="reset-title">Schale neu ansetzen?</h2><button class="close" data-close aria-label="Schließen"><svg><use href="#x"/></svg></button></div><p id="reset-text"></p><div class="dialog-actions"><button class="quiet" data-close>Weiterarbeiten</button><button id="confirm-reset" class="primary">Neu ansetzen</button></div></div></dialog>
+<script>// Jede Schale hat eine obere Vergleichsprobe und zwei unabhängige Zugaben.
+// Die Farbwege bilden die qualitativen Beobachtungen der Versuchsanleitung ab.
+const BufferLab = (() => {
+  'use strict';
+  const colors = {
+    orange: '#ef973b', green: '#69ab57', slightRed: '#e77b48',
+    deepRed: '#d63743', red: '#e44545', yellow: '#edce43', blue: '#4384c9'
+  };
+  const recipes = [
+    {solution: 'Essigsäure-Lösung', initial: colors.orange,
+      A: {acid: colors.slightRed, base: colors.orange}, B: {acid: colors.deepRed, base: colors.yellow}},
+    {solution: 'Natriumacetat-Lösung', initial: colors.green,
+      A: {acid: colors.yellow, base: colors.blue}, B: {acid: colors.deepRed, base: colors.blue}},
+    {solution: 'Essigsäure-Acetat-Lösung', initial: colors.orange,
+      A: {acid: colors.orange, base: colors.orange}, B: {acid: colors.red, base: colors.green}}
+  ];
+  const reagents = {acid: 'Salzsäure', base: 'Natriumhydroxid-Lösung'};
+  const fields = ['left', 'right'];
+  const capacity = 5;
+  const success = message => ({ok: true, message});
+  const refuse = message => ({ok: false, message});
+  const isReagent = name => name === 'acid' || name === 'base';
+  const isWashStation = name => name === 'water' || name === 'waste';
+  const isField = name => fields.includes(name);
+  const sideName = side => side === 'left' ? 'links unten' : 'rechts unten';
+  const amount = (phase, n) => phase === 'A' ? n + ' Tropfen'
+    : (n / 2).toLocaleString('de-DE', {minimumFractionDigits: 1}) + ' mL';
+  function newPhase() {
+    return {target: null, flask: null, loaded: 0, doses: {left: 0, right: 0}};
+  }
+  function newDish() {
+    return {phase: 'A', assigned: {left: null, right: null}, A: newPhase(), B: newPhase()};
+  }
+  function create() {
+    return {index: 0, dishes: recipes.map(() => newDish()), rinsePortion: false, wasteEmpties: 0, rinseCycles: 0};
+  }
+  const dishOf = s => s.dishes[s.index];
+  const complete = p => p.doses.left === capacity && p.doses.right === capacity;
+  function selectExperiment(s, next) {
+    if (!Number.isInteger(next) || !s.dishes[next]) return refuse('Wähle eine der drei Petrischalen.');
+    s.index = next;
+    return success(recipes[next].solution);
+  }
+  function selectPhase(s, next) {
+    const dish = dishOf(s);
+    if (!['A', 'B'].includes(next)) return refuse('Wähle einen der beiden Versuchsteile.');
+    if (next === 'B' && !complete(dish.A)) return refuse('Gib in Teil A zuerst je fünf Tropfen in die beiden unteren Felder.');
+    dish.phase = next;
+    return success('Teil ' + next);
+  }
+  function aim(s, target) {
+    if (target !== null && target !== 'top' && !isField(target) && !isReagent(target) && !isWashStation(target)) {
+      return refuse('Wähle eine Flasche, die Spülstation oder ein Feld der Petrischale.');
+    }
+    const dish = dishOf(s);
+    dish[dish.phase].target = target;
+    if (target === 'water') return success('Die Pipettenspitze befindet sich in der Spülschale.');
+    if (target === 'waste') return success('Die Pipette ist über dem Abfallbecher.');
+    if (target === 'top') return success('Das obere Feld dient zum Vergleich und erhält keine Zugabe.');
+    if (isReagent(target)) return success('Pipette an der Flasche mit ' + reagents[target] + '.');
+    return success(target ? 'Pipette über dem Feld ' + sideName(target) + '.' : 'Pipette frei führen.');
+  }
+  function fillError(dish) {
+    const p = dish[dish.phase];
+    if (complete(p)) return 'Dieser Versuchsteil ist abgeschlossen.';
+    if (!isReagent(p.target)) return 'Führe die Pipette zum Aufziehen an eine Reagenzflasche.';
+    if (p.flask === 'water') return 'Die Pipette enthält Spülwasser. Entleere es zuerst in den Abfallbecher.';
+    if (p.flask && p.flask !== p.target) return p.loaded
+      ? 'Gib die restliche Lösung in den Abfallbecher und spüle dann die Pipette.'
+      : 'In der Pipette sind noch Reagenzreste. Spüle sie vor dem Wechsel mit destilliertem Wasser.';
+    if (p.loaded === capacity) return 'Die Pipette ist bereits gefüllt.';
+    return '';
+  }
+  function fill(s) {
+    const dish = dishOf(s), p = dish[dish.phase];
+    const error = fillError(dish);
+    if (error) return refuse(error);
+    p.loaded = capacity;
+    p.flask = p.target;
+    return success('Die Pipette enthält ' + amount(dish.phase, capacity) + ' ' + reagents[p.flask] + '.');
+  }
+  function dispenseError(dish) {
+    const p = dish[dish.phase];
+    if (p.target === 'top') return 'Das obere Feld dient zum Vergleich. Wähle für die Zugabe ein unteres Feld.';
+    if (complete(p)) return 'Dieser Versuchsteil ist abgeschlossen.';
+    if (!isField(p.target)) return 'Führe die Pipette über eines der unteren Felder.';
+    if (!p.loaded) return 'Die Pipette ist leer. Ziehe zuerst die passende Lösung auf.';
+    if (p.flask === 'water') return 'Das Spülwasser gehört in den Abfallbecher. Die Probe soll unverdünnt bleiben.';
+    const other = p.target === 'left' ? 'right' : 'left';
+    if (dish.assigned[p.target] && dish.assigned[p.target] !== p.flask) {
+      return 'In dieses Feld hast du bereits die andere Lösung gegeben. Nutze das zugehörige Feld.';
+    }
+    if (dish.assigned[other] === p.flask) return 'Für diese Lösung hast du das andere Feld gewählt.';
+    if (p.doses[p.target] >= capacity) return 'Dieses Feld hat die vorgesehene Menge erhalten.';
+    return '';
+  }
+  function dispense(s) {
+    const dish = dishOf(s), p = dish[dish.phase];
+    const error = dispenseError(dish);
+    if (error) return refuse(error);
+    dish.assigned[p.target] = p.flask;
+    p.doses[p.target]++;
+    p.loaded--;
+    return success('Feld ' + sideName(p.target) + ' · ' + amount(dish.phase, p.doses[p.target]) + ' zugegeben.');
+  }
+  function primeRinse(s) {
+    if (s.rinsePortion) return refuse('Die Spülschale enthält bereits eine frische Portion. Ziehe sie mit der leeren Pipette auf.');
+    s.rinsePortion = true;
+    return {ok: true, animation: 'prime', message: 'Die Spülschale enthält jetzt destilliertes Wasser. Ziehe es mit der leeren Pipette auf.'};
+  }
+  function washError(p, rinsePortion) {
+    if (!isWashStation(p.target)) return 'Führe die Pipette zum Spülwasser oder zum Abfallbecher.';
+    if (p.target === 'waste' && !p.loaded) return p.flask
+      ? 'Die Pipette ist leer. Verwende die Spritzflasche und ziehe das Wasser aus der Spülschale auf.'
+      : 'Die Pipette ist bereits sauber und leer.';
+    if (p.target === 'water' && p.loaded) return p.flask === 'water'
+      ? 'Die Pipette ist mit Wasser gefüllt. Entleere es in den Abfallbecher.'
+      : 'Gib die restliche Lösung zuerst in den Abfallbecher.';
+    if (p.target === 'water' && !rinsePortion) return 'Die Spülschale ist leer. Tippe die Spritzflasche an, um destilliertes Wasser einzufüllen.';
+    return '';
+  }
+  function wash(s) {
+    const dish = dishOf(s), p = dish[dish.phase];
+    const error = washError(p, s.rinsePortion);
+    if (error) return refuse(error);
+    if (p.target === 'water') {
+      s.rinsePortion = false;
+      p.flask = 'water';
+      p.loaded = capacity;
+      return {ok: true, animation: 'fill', message: 'Spülwasser aufgezogen. Entleere die Pipette in den Abfallbecher.'};
+    }
+    p.loaded = 0;
+    s.wasteEmpties++;
+    if (p.flask === 'water') {
+      p.flask = null;
+      s.rinseCycles++;
+      return {ok: true, animation: 'empty', message: 'Das Spülwasser ist im Abfallbecher. Die Pipette ist jetzt sauber und leer.'};
+    }
+    return {ok: true, animation: 'discard', message: 'Der Reagenzrest ist im Abfallbecher. Spüle nun die Pipette mit destilliertem Wasser.'};
+  }
+  function shade(a, b, n) {
+    if (n === 0 || a === b) return a;
+    if (n === capacity) return b;
+    const channels = [1,3,5].map(i => {
+      const start = parseInt(a.slice(i, i + 2), 16);
+      const end = parseInt(b.slice(i, i + 2), 16);
+      return Math.round(start + (end-start) * n / capacity).toString(16).padStart(2, '0');
+    });
+    return '#' + channels.join('');
+  }
+  function liquidColor(index, dish, field) {
+    const recipe = recipes[index];
+    const reagent = dish.assigned[field];
+    if (!reagent) return recipe.initial;
+    if (dish.phase === 'A') return shade(recipe.initial, recipe.A[reagent], dish.A.doses[field]);
+    const portions = dish.B.doses[field];
+    // Vier Portionen à 0,5 mL entsprechen der in Versuch 3 genannten Umschlagmenge.
+    if (index === 2) return portions < 4 ? recipe.A[reagent] : recipe.B[reagent];
+    return shade(recipe.A[reagent], recipe.B[reagent], portions);
+  }
+  function view(s) {
+    const dish = dishOf(s), p = dish[dish.phase], recipe = recipes[s.index];
+    return {
+      index: s.index, phase: dish.phase, solution: recipe.solution,
+      target: p.target, loaded: p.loaded, flask: p.flask, assigned: {...dish.assigned}, doses: {...p.doses},
+      colors: {top: recipe.initial, left: liquidColor(s.index, dish, 'left'), right: liquidColor(s.index, dish, 'right')},
+      progress: p.doses.left + p.doses.right, aDone: complete(dish.A), bDone: complete(dish.B),
+      readOnly: complete(p), canFill: !fillError(dish), canDispense: !dispenseError(dish),
+      canWash: !washError(p, s.rinsePortion), rinsePortion: s.rinsePortion, wasteEmpties: s.wasteEmpties, rinseCycles: s.rinseCycles,
+      amountText: amount(dish.phase, p.loaded), unitLabel: dish.phase === 'A' ? 'Tropfen' : 'mL',
+      status: s.dishes.map(d => ({phase: d.phase, aDone: complete(d.A), bDone: complete(d.B)}))
+    };
+  }
+  function restart(s) {
+    s.dishes[s.index] = newDish();
+    return success('Diese Petrischale ist für einen neuen Versuch vorbereitet.');
+  }
+  return {create, selectExperiment, selectPhase, aim, fill, dispense, primeRinse, wash, view, restart};
+})();
+if (typeof window !== 'undefined') window.BufferLab = BufferLab;
+</script><script>function createBufferGlasbert(host) {
+  const styleId = 'buffer-glasbert-css';
+  if (!document.getElementById(styleId)) {
+    const style = document.createElement('style');
+    style.id = styleId;
+    style.textContent = `
+      .buffer-glasbert{display:grid;grid-template-columns:72px minmax(0,1fr);align-items:center;gap:8px;color:#254247;box-sizing:border-box}
+      .buffer-glasbert .gb-face{appearance:none;border:1px solid transparent;border-radius:12px;background:transparent;color:#18685f;cursor:pointer;font:inherit;line-height:1.15;padding:0 1px 3px;display:grid;justify-items:center;touch-action:manipulation}
+      .buffer-glasbert .gb-face svg{display:block;width:70px;height:61px}
+      .buffer-glasbert .gb-face span{font-size:11px;font-weight:650}
+      .buffer-glasbert .gb-face:hover,.buffer-glasbert .gb-face:focus-visible{background:#e5f3ed}
+      .buffer-glasbert .gb-face:focus-visible{outline:2px solid #167b70;outline-offset:2px}
+      .buffer-glasbert .gb-bubble{position:relative;border:1px solid var(--gb-line,#bfdbd1);background:var(--gb-bg,#eef8f3);border-radius:13px;padding:10px 12px;font:inherit;font-size:14px;line-height:1.38;overflow-wrap:break-word}
+      .buffer-glasbert .gb-bubble::before{content:'';position:absolute;left:-5px;top:calc(50% - 4px);width:7px;height:7px;background:var(--gb-bg,#eef8f3);border-left:1px solid var(--gb-line,#bfdbd1);border-bottom:1px solid var(--gb-line,#bfdbd1);transform:rotate(45deg)}
+      .buffer-glasbert .glasbert-mouth-concern{display:none}
+      .buffer-glasbert[data-tone=warning]{--gb-line:#ddb995;--gb-bg:#fff5e9}
+      .buffer-glasbert[data-tone=warning] .glasbert-mouth-smile{display:none}
+      .buffer-glasbert[data-tone=warning] .glasbert-mouth-concern{display:block}
+      @media(prefers-reduced-motion:no-preference){
+        .buffer-glasbert .glasbert-arm-left{transform-origin:50px 57px}
+        .buffer-glasbert .gb-face:is(:hover,:focus-visible) .glasbert-arm-left{animation:buffer-glasbert-wave .52s ease-in-out}
+        @keyframes buffer-glasbert-wave{25%,75%{transform:rotate(9deg)}50%{transform:rotate(-5deg)}}
+    `;
+    document.head.append(style);
+  }
+  const prefix = 'buffer-glasbert-' + (createBufferGlasbert.count = (createBufferGlasbert.count || 0) + 1);
+  const wrapper = document.createElement('div');
+  wrapper.className = 'buffer-glasbert';
+  const face = document.createElement('button');
+  face.type = 'button';
+  face.className = 'gb-face';
+  face.setAttribute('aria-label', 'Glasbert um einen Tipp bitten');
+  face.title = 'Glasbert um einen Tipp bitten';
+  face.innerHTML = `<svg viewBox="0 0 144 124" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="${prefix}-glass" x1="0" x2="1"><stop stop-color="#e4f4ef"/><stop offset=".35" stop-color="#ffffff"/><stop offset="1" stop-color="#bedbd4"/></linearGradient>
+      <clipPath id="${prefix}-inner"><path d="M53 17h38v57c0 14-8 22-19 22S53 88 53 74Z"/></clipPath>
+    </defs>
+    <ellipse cx="73" cy="116" rx="39" ry="4" fill="#31533e" opacity=".1"/>
+    <g class="glasbert-leg" fill="none" stroke="#294b3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m61 91-3 15-10 6h17M83 91l4 16 10 6H80"/>
+    </g>
+    <g class="glasbert-arm glasbert-arm-left" fill="none" stroke="#294b3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M50 57 33 62 24 47"/><path d="m24 47-6-6m6 6-2-10m2 10 5-8"/>
+    </g>
+    <g class="glasbert-arm glasbert-arm-right" fill="none" stroke="#294b3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m94 58 17 7 7-12"/><path d="m118 53 5-7m-5 7 0-10m0 10-5-7"/>
+    </g>
+    <path d="M49 14h46v59c0 17-10 27-23 27S49 90 49 73Z" fill="url(#${prefix}-glass)" stroke="#294b3e" stroke-width="2.8"/>
+    <g clip-path="url(#${prefix}-inner)">
+      <path d="M51 72q10-6 21 0t21 0v28H51Z" fill="#9aba75"/>
+      <path d="M51 72q10-6 21 0t21 0" fill="none" stroke="#6f9455" stroke-width="1.5"/>
+      <circle cx="61" cy="82" r="3" fill="#e1edc7"/><circle cx="80" cy="87" r="2" fill="#e1edc7"/>
+    </g>
+    <path d="M56 23v46m1 13 3 7" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".9"/>
+    <path d="M46 10q26-5 52 0v9q-26 5-52 0Z" fill="#dceee7" stroke="#294b3e" stroke-width="2.6"/>
+    <path d="M48 11q24 4 48 0" fill="none" stroke="#fff" stroke-width="2"/>
+    <g class="glasbert-eyes" fill="#fff" stroke="#294b3e" stroke-width="1.7">
+      <ellipse cx="63" cy="45" rx="6.5" ry="8.5"/><ellipse cx="82" cy="45" rx="6.5" ry="8.5"/>
+      <ellipse cx="64" cy="46" rx="2.4" ry="4" fill="#294b3e" stroke="none"/><ellipse cx="81" cy="46" rx="2.4" ry="4" fill="#294b3e" stroke="none"/>
+    </g>
+    <g class="glasbert-brows" fill="none" stroke="#294b3e" stroke-width="2.2" stroke-linecap="round">
+      <path class="glasbert-brow-left" d="m57 33 11-1"/><path class="glasbert-brow-right" d="m77 32 10 1"/>
+    </g>
+    <path class="glasbert-mouth-smile" d="M63 60q9 11 19 0" fill="#fff" stroke="#294b3e" stroke-width="2.2" stroke-linecap="round"/>
+    <path class="glasbert-mouth-concern" d="M65 63q8-4 15 0" fill="none" stroke="#294b3e" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M55 56h4m27 0h4" stroke="#cc9b82" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+  </svg><span>Glasbert</span>`;
+  const bubble = document.createElement('div');
+  bubble.className = 'gb-bubble';
+  bubble.setAttribute('role', 'status');
+  bubble.setAttribute('aria-live', 'polite');
+  bubble.setAttribute('aria-atomic', 'true');
+  wrapper.append(face, bubble);
+  host.replaceChildren(wrapper);
+
+  const hints = [
+    'Welche Probe zeigt dir auch nach der Zugabe die Ausgangsfarbe der Lösung?',
+    'Vergleiche die drei Schalen nach derselben Menge Salzsäure. Was beobachtest du bei der entsprechenden Zugabe von Natronlauge?',
+    'In Teil A zählst du Tropfen, in Teil B misst du das zugegebene Volumen. Halte fest, bei welcher Zugabe sich die Farbe erstmals sichtbar ändert.',
+    'Vor dem Reagenzwechsel gehören Reste in den Abfallbecher. Fülle mit der Spritzflasche frisches Wasser in die Spülschale. Ziehe es mit der Pipette auf und entleere sie in den Abfallbecher.'
+  ];
+  let nextTip = 0;
+  function say(message, tone = 'normal') {
+    wrapper.dataset.tone = ['warn','warning','error'].includes(tone) ? 'warning' : 'normal';
+    bubble.textContent = String(message);
+  }
+  function hint() {
+    say(hints[nextTip]);
+    nextTip = (nextTip + 1) % hints.length;
+  }
+  function greet() {
+    nextTip = 0;
+    say('Hallo, ich bin Glasbert. Zum Spülen tippst du direkt auf die Spritzflasche links oben auf dem Tisch. Tippe mich an, wenn du einen Hinweis brauchst.');
+  }
+  face.addEventListener('click', hint);
+  greet();
+  return {say, greet, hint};
+}
+</script><script>function createBufferBench(host, onTarget, onBottle, onAim) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const serial = (createBufferBench.count = (createBufferBench.count || 0) + 1);
+  const prefix = 'buffer-bench-' + serial + '-';
+  const ref = name => 'url(#' + prefix + name + ')';
+  // Coordinates within the wash bay are shared by both layouts.
+  const washPlaces = {
+    rinseBottle: {x:2,y:32,w:79,h:131}, water: {x:83,y:57,w:83,h:106}, waste: {x:179,y:32,w:94,h:131}
+  };
+  const desktop = {width:710,height:352,bay:{x:6,y:5,k:1}, dock:{x:263,y:322},
+    acid:{x:73,y:194,k:1}, base:{x:180,y:194,k:1}, dish:{x:492,y:162,k:1}};
+  const compact = {width:380,height:425,bay:{x:4,y:4,k:1.04}, dock:{x:337,y:154},
+    acid:{x:52,y:185,k:.79}, base:{x:52,y:307,k:.79}, dish:{x:239,y:282,k:.69}};
+  let layout = desktop;
+  let anchors = {};
+  function bayPoint(x,y) {
+    const b=layout.bay;
+    return {x:b.x+b.k*x, y:b.y+b.k*y};
+  }
+  function dishPoint(x,y) {
+    const d=layout.dish;
+    return {x:d.x+x*d.k, y:d.y+y*d.k};
+  }
+  const petri = {rx:178, ry:118};
+  const sectors = [
+    { id: 'top', start: 210, end: 330, name: 'Oberes Vergleichsfeld', label: 'Vergleichsfeld', x: 480, y: 95 },
+    { id: 'right', start: 330, end: 450, name: 'Feld unten rechts', label: 'Rechts', x: 581, y: 222 },
+    { id: 'left', start: 90, end: 210, name: 'Feld unten links', label: 'Links', x: 379, y: 222 }
+  ];
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 710 352');
+  svg.setAttribute('role', 'group');
+  svg.setAttribute('aria-label', 'Versuchstisch mit Pipette, Spülstation, zwei Reagenzflaschen und dreigeteilter Petrischale');
+  svg.style.cssText='display:block;width:100%;height:100%;min-height:0;touch-action:pan-y;user-select:none;-webkit-user-select:none';
+  const ticks = Array.from({length: 11}, (_, i) =>
+    '<path d="M2 ' + (-26-5*i) + 'h' + (i % 5 === 0 ? -7 : -4) + '"/>').join('');
+  function pointAt(degrees) {
+    const radians = degrees * Math.PI / 180;
+    return [(petri.rx * Math.cos(radians)).toFixed(3), (petri.ry*Math.sin(radians)).toFixed(3)].join(' ');
+  }
+  function sectorMarkup(s) {
+    const path = 'M0 0 L' + pointAt(s.start) + ' A178 118 0 0 1 ' + pointAt(s.end) + ' Z';
+    return '<g class="bb-station" role="button" tabindex="0" data-bench-station="'+s.id+'" aria-label="'+s.name+'">'+
+      '<g transform="translate(480 173)"><path class="bb-fluid" d="'+path+'" fill="#ed9347"/>'+
+      '<path d="'+path+'" fill="'+ref('film')+'" pointer-events="none"/><path class="bb-focus" d="'+path+'" fill="none"/></g>'+
+      '<text x="'+s.x+'" y="'+s.y+'" class="bb-field" text-anchor="middle" pointer-events="none">'+s.label+'</text></g>';
+  }
+  function bottle(key, formula, name) {
+    return '<g class="bb-station" role="button" tabindex="0" data-bench-station="'+key+'" aria-label="'+name+' wählen">'+
+      '<rect x="-48" y="-24" width="96" height="158" rx="16" fill="white" fill-opacity="0"/>'+
+      '<ellipse cx="2" cy="106" rx="40" ry="6" fill="'+ref('shadow')+'"/>'+
+      '<path d="M-13 -2L-13 19Q-14 24-23 29Q-34 35-34 48V94Q-34 104-23 106Q0 110 24 106Q34 104 34 95V48Q34 35 23 29Q14 24 13 19V-2Z" fill="'+ref('bottle')+'" stroke="#638690" stroke-width="1.7"/>'+
+      '<path d="M-31 45Q0 51 31 45V94Q31 101 24 103Q0 106-24 103Q-31 102-31 94Z" fill="#afd1d0" opacity=".77"/>'+
+      '<ellipse cy="45" rx="31" ry="4.5" fill="#daf0eb" opacity=".9" stroke="#acc8c4" stroke-width=".9"/>'+
+      '<path d="M-27 43Q-26 36-18 32M-28 50V94M28 50V89" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="2.8" stroke-linecap="round"/>'+
+      '<path d="M-32 61Q0 65 32 61V89Q0 94-32 89Z" fill="#fcfcf5" stroke="#c1cfc8"/>'+
+      '<rect x="-31" y="62" width="4" height="26" rx="1.5" fill="#547b80"/>'+
+      '<text x="1" y="82" text-anchor="middle" class="bb-formula">'+formula+'</text>'+
+      '<path d="M-13 2Q0 6 13 2m-26 4q13 4 26 0m-26 4q13 4 26 0" fill="none" stroke="#84a3a4" stroke-width="1.2"/>'+
+      '<ellipse cy="-1" rx="15" ry="4" fill="#d6e8e5" stroke="#628289" stroke-width="1.5"/>'+
+      '<ellipse cy="-1" rx="10.4" ry="2.3" fill="#6a8786"/>'+
+      '<text class="bb-caption" y="132" text-anchor="middle">'+name+'</text>'+
+      '<rect class="bb-focus" x="-43.5" y="-15" width="87" height="151" rx="13" fill="none"/></g>';
+  }
+  function hitbox(key, label, drawing) {
+    const box=washPlaces[key];
+    return `<g class="bb-station" data-bench-station="${key}" role="button" tabindex="0" aria-label="${label}">
+      <rect x="${box.x}" y="${box.y}" width="${box.w}" height="${box.h}" rx="9" fill="transparent"/>
+      <g pointer-events="none">${drawing}</g>
+      <rect class="bb-focus" x="${box.x+1}" y="${box.y+1}" width="${box.w-2}" height="${box.h-2}" rx="9" fill="none"/>
+    </g>`;
+  }
+  // The bottle, bent nozzle, rinse bowl and waste container use the apparatus from the acid-strength lab.
+  const rinseBottle=hitbox('rinseBottle','Spritzflasche: Spülwasser in die Spülschale geben',`
+    <g transform="translate(4 35)">
+      <ellipse cx="40" cy="103" rx="31" ry="5" fill="${ref('shadow')}"/>
+      <path d="M18 37q0-8 11-12V15h21v10q11 4 11 12v56q0 9-9 9H27q-9 0-9-9Z" fill="#e0eee7" stroke="#759b8a" stroke-width="1.6"/>
+      <path d="M22 62h35v29q0 7-7 7H29q-7 0-7-7Z" fill="#b4d7d6" opacity=".8"/>
+      <path d="M25 41v48" stroke="#fff" stroke-width="4" opacity=".8" stroke-linecap="round"/>
+      <rect x="28" y="10" width="23" height="13" rx="3" fill="#76a0a1" stroke="#527a7a"/>
+      <path d="M40 11V4h32q7 0 10 8l8 23" fill="none" stroke="#638d8e" stroke-width="6" stroke-linecap="round"/>
+      <path d="M40 11V4h32q7 0 10 8l8 23" fill="none" stroke="#d4e9e3" stroke-width="2" stroke-linecap="round"/>
+      <path d="m88 31 4 9" stroke="#466c6e" stroke-width="4" stroke-linecap="round"/>
+      <rect x="13" y="61" width="54" height="29" rx="4" fill="#fffef4" stroke="#b8cfc2"/>
+      <text x="40" y="75" text-anchor="middle" class="bb-water-formula">H₂O</text>
+      <text x="40" y="86" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#4b6b60">destilliert</text>
+    </g>
+    <text class="bb-wash-label" x="42" y="156" textLength="75" lengthAdjust="spacingAndGlyphs" text-anchor="middle">Spritzflasche</text>`);
+  const rinseBowl=hitbox('water','Spülschale: Spülwasser aufnehmen',`
+    <g transform="translate(11 35)">
+      <ellipse cx="109" cy="104" rx="40" ry="5" fill="${ref('shadow')}"/>
+      <path d="M72 80h69l-5 17q-1 7-10 7H87q-9 0-10-7Z" fill="#d9e5dd" stroke="#78988a" stroke-width="1.5"/>
+      <ellipse cx="106.5" cy="80" rx="34.5" ry="10" fill="#edf6ef" stroke="#78988a" stroke-width="1.5"/>
+      <ellipse cx="106.5" cy="81.5" rx="27.5" ry="6.5" fill="#dce7df"/>
+      <g class="bb-fresh-portion" opacity="0"><ellipse cx="106.5" cy="80.3" rx="30" ry="7.4" fill="#8ac5d0" stroke="#65a8b4"/>
+        <path d="M85 78q11-5 23-4" fill="none" stroke="#edfafd" stroke-width="2" stroke-linecap="round"/></g>
+    </g><text class="bb-wash-label" x="126" y="156" textLength="66" lengthAdjust="spacingAndGlyphs" text-anchor="middle">Spülschale</text>`);
+  const wasteCup=hitbox('waste','Flüssigabfall wählen',`
+    <g transform="translate(167 28)">
+      <ellipse cx="60" cy="113" rx="48" ry="6" fill="${ref('shadow')}"/>
+      <path d="M20 29h80l-6 73q-1 10-34 10t-34-10Z" fill="#ddd9c7" stroke="#8d8e75" stroke-width="1.8"/>
+      <path d="M26 36h68l-5 64q-1 6-29 6t-29-6Z" fill="${ref('wasteGlass')}"/>
+      <g class="bb-waste-level" clip-path="${ref('wasteclip')}" opacity="0">
+        <path class="bb-waste-body" fill="#bead8b" opacity=".75"/>
+        <ellipse class="bb-waste-surface" cx="60" rx="34" ry="4" fill="#dccaa4" stroke="#9c8a6b"/>
+      </g>
+      <ellipse cx="60" cy="29" rx="41" ry="13" fill="#c2c4ac" stroke="#8a8d72" stroke-width="1.8"/>
+      <ellipse cx="60" cy="29" rx="32" ry="8" fill="#68765b"/>
+      <path d="M34 44 37 98" stroke="#fff" stroke-width="3.5" opacity=".55"/>
+      <rect x="23" y="54" width="74" height="37" rx="4" fill="#fff5dd" stroke="#d0b781"/>
+      <text x="60" y="76" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="650" fill="#735b31">Abfall</text>
+    </g><text class="bb-wash-label" x="227" y="156" text-anchor="middle">Flüssigabfall</text>`);
+  svg.innerHTML = `
+    <defs>
+      <pattern id="${prefix}paper" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".74" fill="#a3bab9" opacity=".32"/></pattern>
+      <linearGradient id="${prefix}back" x1="0" y1="0" x2=".25" y2="1"><stop stop-color="#f6faf8"/><stop offset="1" stop-color="#e9f1f0"/></linearGradient>
+      <radialGradient id="${prefix}shadow"><stop stop-color="#324f53" stop-opacity=".31"/><stop offset=".7" stop-color="#6c8787" stop-opacity=".15"/><stop offset="1" stop-color="#758f8f" stop-opacity="0"/></radialGradient>
+      <linearGradient id="${prefix}film" x1="0" y1="0" x2=".75" y2="1"><stop stop-color="#fff" stop-opacity=".26"/><stop offset=".48" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#22444b" stop-opacity=".11"/></linearGradient>
+      <linearGradient id="${prefix}wall"><stop stop-color="#a2c2be" stop-opacity=".8"/><stop offset=".12" stop-color="#edf7f2" stop-opacity=".88"/><stop offset=".4" stop-color="#cbded8" stop-opacity=".67"/><stop offset=".63" stop-color="#f5fbf8" stop-opacity=".92"/><stop offset="1" stop-color="#9cb9b8" stop-opacity=".84"/></linearGradient>
+      <linearGradient id="${prefix}bottle"><stop stop-color="#a6c3c5" stop-opacity=".65"/><stop offset=".17" stop-color="#f8ffff" stop-opacity=".8"/><stop offset=".33" stop-color="#d4e6e3" stop-opacity=".35"/><stop offset=".77" stop-color="#ebf5f0" stop-opacity=".43"/><stop offset="1" stop-color="#95baba" stop-opacity=".77"/></linearGradient>
+      <linearGradient id="${prefix}wasteGlass"><stop stop-color="#bdb5a1" stop-opacity=".71"/><stop offset=".16" stop-color="#fffef5" stop-opacity=".75"/><stop offset=".52" stop-color="#f3efdf" stop-opacity=".38"/><stop offset=".84" stop-color="#f8f5e7" stop-opacity=".58"/><stop offset="1" stop-color="#9f9581" stop-opacity=".75"/></linearGradient>
+      <clipPath id="${prefix}wasteclip"><path d="M26 36h68l-5 64q-1 6-29 6t-29-6Z"/></clipPath>
+      <linearGradient id="${prefix}rubber"><stop stop-color="#2d515a"/><stop offset=".22" stop-color="#58818b"/><stop offset=".43" stop-color="#6f9098"/><stop offset=".75" stop-color="#476b75"/><stop offset="1" stop-color="#2c4a55"/></linearGradient>
+      <linearGradient id="${prefix}tip"><stop stop-color="#87a5a9" stop-opacity=".84"/><stop offset=".24" stop-color="#e1f0ef" stop-opacity=".9"/><stop offset=".50" stop-color="#fff" stop-opacity=".58"/><stop offset="1" stop-color="#8faaa8" stop-opacity=".77"/></linearGradient>
+      <clipPath id="${prefix}liquidclip"><path d="M-4.2 -83H4.2V-17L1.4 -4H-1.4L-4.2 -17Z"/></clipPath>
+    </defs>
+    <style>
+      .bb-station,.bb-handle{cursor:pointer;outline:none;touch-action:none;-webkit-tap-highlight-color:transparent}
+      .bb-handle{cursor:grab}.bb-moving,.bb-moving .bb-handle{cursor:grabbing}
+      .bb-focus{stroke:#11716b;stroke-width:2.5;stroke-dasharray:5 5;opacity:0;pointer-events:none}
+      .bb-station:focus-visible .bb-focus,.bb-station.bb-hover .bb-focus{opacity:1}
+      .bb-fluid{transition:fill .24s ease}
+      .bb-caption,.bb-field,.bb-formula{font-family:system-ui,sans-serif;fill:#263f47}
+      .bb-caption{font-size:15.5px;font-weight:580;letter-spacing:-.25px}.bb-formula{font-family:ui-monospace,monospace;font-size:20px;font-weight:650}
+      .bb-wash-label{font:600 13.5px system-ui,sans-serif;fill:#314f4e}.bb-wash-title{font:670 15px system-ui,sans-serif;fill:#264c46}.bb-water-formula{font:650 15px system-ui,sans-serif;fill:#355d58}
+      .bb-fresh-portion{transition:opacity .2s ease}
+      .bb-pipette-name{font:580 12px system-ui,sans-serif;fill:#4c696e}
+      .bb-field{font-size:16px;font-weight:590;fill:#1a3337;paint-order:stroke;stroke:#fff;stroke-width:2px;stroke-opacity:.63;stroke-linejoin:round}
+      .bb-tool{pointer-events:none}.bb-tool .bb-handle{pointer-events:all}
+      .bb-compact .bb-field{font-size:20px}.bb-compact .bb-caption{font-size:17px}
+      @media(prefers-reduced-motion:reduce){.bb-fluid,.bb-fresh-portion{transition:none}}
+    </style>
+    <rect x="-710" y="-352" width="2130" height="1056" fill="${ref('back')}"/><rect x="-710" y="-352" width="2130" height="1056" fill="${ref('paper')}"/>
+    <g class="bb-wash-bay">
+      <g pointer-events="none" aria-hidden="true">
+        <text x="13" y="23" class="bb-wash-title">Spülplatz</text>
+      </g>
+      ${rinseBottle}${rinseBowl}${wasteCup}
+    </g>
+    <g class="bb-dock" pointer-events="none" aria-hidden="true">
+      <rect x="-23" y="-141" width="46" height="153" rx="15" fill="#dce7e4" stroke="#c6d6d1"/>
+      <rect x="-19" y="-137" width="38" height="144" rx="12" fill="#edf3ef" stroke="#fafdfa"/>
+      <text transform="translate(-11 -24) rotate(-90)" class="bb-pipette-name">Tropfpipette</text>
+    </g>
+    <g class="bb-dish">
+      <g aria-hidden="true" pointer-events="none">
+      <ellipse cx="483" cy="291" rx="199" ry="24" fill="${ref('shadow')}"/>
+      <path d="M289 173a191 128 0 0 1 382 0v12a191 128 0 0 1-382 0z" fill="${ref('wall')}" stroke="#789795" stroke-width="1.5"/>
+      <ellipse cx="480" cy="173" rx="191" ry="128" fill="#e5eeea" stroke="#7e9c9a" stroke-width="2"/>
+      </g>
+      ${sectors.map(sectorMarkup).join('')}
+      <g pointer-events="none" aria-hidden="true">
+      <g transform="translate(480 173)" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <path d="M-154.153 -59L0 0 154.153 -59M0 0v118" stroke="#657b78" stroke-opacity=".62" stroke-width="7"/>
+        <path d="M-154.153 -59L0 0 154.153 -59M0 0v118" stroke="#e9eeea" stroke-width="4.8"/>
+        <path d="M-154.153 -60L0 -1 154.153 -60M-1 0v117" stroke="#fff" stroke-width="1.3"/>
+        <ellipse rx="178" ry="118" stroke="#758e86" stroke-opacity=".62" stroke-width="1.8"/>
+        <ellipse rx="183" ry="122" stroke="#fff" stroke-opacity=".9" stroke-width="2.8"/>
+        <path d="M-184 -23C-168 -91 -98 -125 -20 -127M23 126C112 120 167 86 183 45" stroke="#fcffff" stroke-width="2.5"/>
+      </g>
+      <text class="bb-caption" x="480" y="338" text-anchor="middle">Dreigeteilte Petrischale</text>
+    </g>
+    </g>
+    ${bottle('acid','HCl','Salzsäure')}${bottle('base','NaOH','Natronlauge')}
+    <g class="bb-aim" opacity="0" pointer-events="none" aria-hidden="true"><ellipse rx="11" ry="5" fill="none" stroke="#fff" stroke-width="3"/><ellipse rx="11" ry="5" fill="none" stroke="#136a64" stroke-width="1.6" stroke-dasharray="3 2"/></g>
+    <g class="bb-effects" aria-hidden="true" pointer-events="none"></g>
+    <g class="bb-tool" aria-hidden="true"><g class="bb-rotation">
+      <path d="M-6 -88h12v69Q6 -16 5 -12L1.4 -.2Q0 1-1.4 -.2L-5 -12Q-6 -16-6 -19Z" fill="${ref('tip')}" stroke="#5a7781" stroke-width="1.25"/>
+      <g clip-path="${ref('liquidclip')}"><rect class="bb-loaded" x="-5" y="-82" width="10" height="79" fill="#80b6bd" fill-opacity=".78"/><path class="bb-meniscus" d="M-4 -82q4 2 8 0" fill="none" stroke="#48828b" stroke-width="1.1"/></g>
+      <path d="M-3.2 -80v59" stroke="#fff" stroke-width="1.45" stroke-linecap="round" opacity=".92"/>
+      <g class="bb-ticks" fill="none" stroke="#486671" stroke-width="1">${ticks}</g>
+      <g class="bb-bulb"><path d="M-5.1 -85Q-7 -90 -10 -99C-14 -112-12 -125 -3 -130Q0 -131 3 -130C12 -126 14 -113 10 -99Q7 -90 5 -85Z" fill="${ref('rubber')}" stroke="#385863" stroke-width="1.25"/><path d="M-6 -104q-3-12 1-18" fill="none" stroke="#b6cece" stroke-opacity=".8" stroke-linecap="round" stroke-width="1.8"/><rect x="-7" y="-90" width="14" height="7.5" rx="2" fill="#41636c"/><path d="M-6 -87h12" stroke="#769497"/></g>
+      <path class="bb-handle" d="M0 -4V-118" fill="none" stroke="transparent" stroke-width="29" stroke-linecap="round"/>
+    </g></g>`;
+  host.replaceChildren(svg);
+  const find = q => svg.querySelector(q);
+  const groups = Object.fromEntries([...svg.querySelectorAll('[data-bench-station]')].map(n => [n.dataset.benchStation,n]));
+  const fluids = Object.fromEntries(sectors.map(s => [s.id,groups[s.id].querySelector('.bb-fluid')]));
+  const tool = find('.bb-tool'), rotation = find('.bb-rotation'), aimMark = find('.bb-aim');
+  const loaded = find('.bb-loaded'), meniscus = find('.bb-meniscus'), ticksGroup = find('.bb-ticks');
+  const effectLayer = find('.bb-effects');
+  let current = {};
+  let position = {...layout.dock};
+  let gesture = null;
+  let home = true;
+  let tilt = 0;
+  let releasedInFreeSpace = false;
+  let lastPointerAction = -Infinity;
+  let fillingAnimations = [];
+  function endFillingAnimation() {
+    for (const animation of fillingAnimations) animation.cancel();
+    fillingAnimations = [];
+  }
+  function wasteSurface(count) {
+    return 103 - Math.min(8, Math.max(0, count)) * 6;
+  }
+  function move(point, parked = false) {
+    position = { x: Math.min(layout.width-3, Math.max(3,point.x)), y: Math.min(layout.height-3,Math.max(3,point.y)) };
+    home = parked;
+    tilt = home ? 0 : (position.x < 110 ? 27 : -25);
+    if (!home && position.y < bayPoint(0,126).y) tilt = position.x > bayPoint(165,0).x ? 69 : 34;
+    if (gesture && gesture.handle && gesture.moved) tilt = gesture.home ? (-25) : gesture.angle;
+    tool.setAttribute('transform','translate('+position.x+' '+position.y+')');
+    rotation.setAttribute('transform','rotate('+tilt+')');
+  }
+  function clearHover(){Object.values(groups).forEach(n=>n.classList.remove('bb-hover'));}
+  function showAim(key) {
+    const point=anchors[key];
+    aimMark.setAttribute('opacity',point?'1':'0');
+    if(point) aimMark.setAttribute('transform','translate('+point.x+' '+(point.y+5)+')');
+  }
+  function render(view) {
+    const before=current;current=view;
+    for (const s of sectors) if(view.colors && view.colors[s.id]) fluids[s.id].setAttribute('fill',view.colors[s.id]);
+    const level=Math.max(0,Math.min(5,Number(view.loaded)||0));
+    const offset=(5-level)*16;
+    loaded.setAttribute('transform','translate(0 '+offset+')');
+    meniscus.setAttribute('transform','translate(0 '+offset+')');
+    loaded.setAttribute('fill',view.flask==='water'?'#6fbacd':'#80b6bd');
+    find('.bb-fresh-portion').setAttribute('opacity', view.rinsePortion ? '1' : '0');
+    const wasteCount = Number(view.wasteEmpties) || 0;
+    const surface = wasteSurface(wasteCount);
+    find('.bb-waste-level').setAttribute('opacity',wasteCount>0?'1':'0');
+    find('.bb-waste-surface').setAttribute('cy',surface);
+    find('.bb-waste-body').setAttribute('d','M24 '+surface+'q36 6 72 0v80H24Z');
+    if (before.flask === 'water' && view.flask !== 'water') endFillingAnimation();
+    const graduated=view.phase==='B';
+    ticksGroup.style.display=graduated?'':'none';
+    find('.bb-pipette-name').textContent=graduated?'Messpipette':'Tropfpipette';
+    if(!gesture){
+      if(anchors[view.target]) move(anchors[view.target]);
+      else if(before.phase!==view.phase || before.solution!==view.solution || (before.target!==view.target && !releasedInFreeSpace)) move(layout.dock,true);
+      showAim(view.target);
+    }
+    for (const [key,group] of Object.entries(groups)) {
+      if (key !== 'rinseBottle') group.setAttribute('aria-pressed',String(view.target===key));
+    }
+    groups.water.setAttribute('aria-description',view.rinsePortion ? 'Mit frischem Spülwasser gefüllt' : 'Schale leer');
+  }
+  function resetTool(){
+    if(gesture && svg.hasPointerCapture(gesture.id))svg.releasePointerCapture(gesture.id);
+    gesture=null;
+    svg.classList.remove('bb-moving');
+    effectLayer.replaceChildren();
+    endFillingAnimation();
+    releasedInFreeSpace=false;clearHover();showAim(null);move(layout.dock,true);
+  }
+  function updateLayout(width) {
+    const next=width < 485 ? compact : desktop;
+    if (next === layout && anchors.acid) return;
+    if (gesture) resetTool();
+    layout=next;
+    host.style.aspectRatio=layout.width+' / '+layout.height;
+    svg.setAttribute('viewBox','0 0 '+layout.width+' '+layout.height);
+    svg.classList.toggle('bb-compact',layout===compact);
+    const {bay,dock,dish}=layout;
+    find('.bb-wash-bay').setAttribute('transform',`translate(${bay.x} ${bay.y}) scale(${bay.k})`);
+    find('.bb-dock').setAttribute('transform',`translate(${dock.x} ${dock.y})`);
+    find('.bb-dish').setAttribute('transform',`translate(${dish.x} ${dish.y}) scale(${dish.k}) translate(-480 -173)`);
+    anchors={water:bayPoint(119,115),waste:bayPoint(227,43),
+      top:dishPoint(0,-52),left:dishPoint(-75,29),right:dishPoint(75,29)};
+    for (const key of ['acid','base']) {
+      const b=layout[key];
+      groups[key].setAttribute('transform',`translate(${b.x} ${b.y}) scale(${b.k})`);
+      anchors[key]={x:b.x,y:b.y+11*b.k};
+    }
+    effectLayer.replaceChildren();
+    if (anchors[current.target]) move(anchors[current.target]); else move(dock,true);
+    showAim(current.target);
+  }
+  function select(key,origin = 'tap') {
+    if (key==='rinseBottle') {
+      if(origin==='tap')onTarget(key,origin);
+      return;
+    }
+    if(!anchors[key])return;
+    move(anchors[key]);showAim(key);
+    if(key==='acid' || key==='base')onBottle(key,origin);
+    else onTarget(key,origin);
+  }
+  function local(e){
+    const matrix=svg.getScreenCTM();
+    if(!matrix)return null;
+    const point=svg.createSVGPoint();point.x=e.clientX;point.y=e.clientY;
+    return point.matrixTransform(matrix.inverse());
+  }
+  function stationAt(p){
+    const bay=layout.bay,d=layout.dish;
+    const wx=(p.x-bay.x)/bay.k, wy=(p.y-bay.y)/bay.k;
+    for (const key of ['water','waste']) {
+      const b=washPlaces[key];
+      if (wx>=b.x && wx<=b.x+b.w && wy>=b.y && wy<=b.y+b.h) return key;
+    }
+    for (const key of ['acid','base']) {
+      const b=layout[key];
+      if(Math.abs(p.x-b.x)<48*b.k && p.y>=b.y-24*b.k && p.y<=b.y+134*b.k)return key;
+    }
+    const x=(p.x-d.x)/(petri.rx*d.k), y=(p.y-d.y)/(petri.ry*d.k);
+    if(x*x+y*y>1.08)return null;
+    const angle=(Math.atan2(y,x)*180/Math.PI+360)%360;
+    return angle>=210 && angle<330?'top':angle>=90 && angle<210?'left':'right';
+  }
+  function dragPoint(p) {
+    return {x:p.x+gesture.dx,y:p.y+gesture.dy};
+  }
+  function noteHover(key) {
+    clearHover();
+    if(groups[key])groups[key].classList.add('bb-hover');
+  }
+  svg.addEventListener('pointerdown', e=>{
+    if(gesture || !e.isPrimary || e.button!==0)return;
+    const p=local(e);if(!p)return;
+    const handle=e.target.closest('.bb-handle');
+    const place=e.target.closest('[data-bench-station]');
+    if(!handle && !place)return;
+    gesture={id:e.pointerId,sx:e.clientX,sy:e.clientY,dx:handle?position.x-p.x:0,dy:handle?position.y-p.y:0,
+      key:place && place.dataset.benchStation, handle:!!handle, moved:false,home:home,angle:tilt,start:p};
+    svg.setPointerCapture(e.pointerId);
+    e.preventDefault();
+  });
+  svg.addEventListener('pointermove',e=>{
+    if(!gesture || gesture.id!==e.pointerId)return;
+    const p=local(e);if(!p)return;
+    if(!gesture.moved && Math.hypot(e.clientX-gesture.sx,e.clientY-gesture.sy)<5)return;
+    if(gesture.key==='rinseBottle'){gesture.moved=true;return;}
+    if(!gesture.moved && gesture.handle && gesture.home){
+      const dx=-gesture.dx,dy=-gesture.dy;
+      const adjust=((-25)-gesture.angle)*Math.PI/180;
+      gesture.dx=-(dx*Math.cos(adjust)-dy*Math.sin(adjust));
+      gesture.dy=-(dx*Math.sin(adjust)+dy*Math.cos(adjust));
+    }
+    gesture.moved=true;svg.classList.add('bb-moving');
+    const point=dragPoint(p);move(point);noteHover(stationAt(position));showAim(null);
+  });
+  function finish(e,cancelled){
+    if(!gesture || gesture.id!==e.pointerId)return;
+    const g=gesture,p=local(e);
+    if(!cancelled)lastPointerAction=performance.now();
+    if(!cancelled && p && g.moved && g.key!=='rinseBottle')move(dragPoint(p));
+    gesture=null;
+    if(svg.hasPointerCapture(e.pointerId))svg.releasePointerCapture(e.pointerId);
+    svg.classList.remove('bb-moving');clearHover();
+    if(cancelled){if(anchors[current.target])move(anchors[current.target]);else move(layout.dock,true);showAim(current.target);return;}
+    if(g.key==='rinseBottle'){if(!g.moved)select('rinseBottle');return;}
+    const key=g.moved?stationAt(position):g.key || stationAt(position);
+    if(key)select(key,g.moved?'drag':'tap');
+    else if(g.moved){
+      releasedInFreeSpace=true;
+      try{if(onAim)onAim(null);}finally{releasedInFreeSpace=false;}
+      showAim(null);
+    }
+  }
+  svg.addEventListener('pointerup',e=>finish(e,false));
+  svg.addEventListener('pointercancel',e=>finish(e,true));
+  svg.addEventListener('lostpointercapture',e=>{if(gesture)finish(e,true);});
+  svg.addEventListener('click',e=>{
+    // Assistive-technology activation without a preceding pointer sequence.
+    if(e.detail!==0 || e.pointerType || performance.now()-lastPointerAction<480)return;
+    const place=e.target.closest('[data-bench-station]');
+    if(place)select(place.dataset.benchStation);
+  });
+  svg.addEventListener('keydown',e=>{
+    const place=e.target.closest('[data-bench-station]');
+    if(!place || !['Enter',' '].includes(e.key))return;
+    e.preventDefault();if(!e.repeat)select(place.dataset.benchStation);
+  });
+  function animateDose(){
+    const p={...position};
+    const drop=document.createElementNS(ns,'path');
+    const halo=document.createElementNS(ns,'ellipse');
+    const measured=current.phase==='B';
+    drop.setAttribute('d',measured?'M0 0 Q.2 6 -.3 11 T.4 17':'M0 -4Q-1 -1-3 2C-7 8 2 11 4 6Q5 3 0 -4Z');
+    drop.setAttribute('fill',measured?'none':'#e5f5f4');
+    drop.setAttribute('stroke',measured?'#719ca3':'#597d86');drop.setAttribute('stroke-width',measured?'2.4':'1.25');
+    drop.setAttribute('stroke-linecap','round');
+    const layer=document.createElementNS(ns,'g');layer.setAttribute('transform','translate('+p.x+' '+p.y+')');layer.append(drop,halo);
+    halo.setAttribute('cy','17');halo.setAttribute('rx','9');halo.setAttribute('ry','3.2');halo.setAttribute('fill','none');halo.setAttribute('stroke','#f8ffff');halo.setAttribute('stroke-width','1.7');
+    effectLayer.append(layer);
+    if(drop.animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      if(measured){
+        drop.animate([{transform:'scaleY(.1)',opacity:.8},{transform:'scaleY(1)',opacity:1,offset:.22},{transform:'scaleY(1)',opacity:.95,offset:.81},{transform:'translateY(14px) scaleY(.18)',opacity:0}],{duration:420,fill:'forwards'});
+      }else drop.animate([{transform:'translateY(-1px)',opacity:1},{transform:'translateY(10px)',opacity:1,offset:.88},{transform:'translateY(13px)',opacity:0}],{duration:330,easing:'ease-in',fill:'forwards'});
+      halo.style.transformBox='fill-box';halo.style.transformOrigin='center';
+      halo.animate([{transform:'scale(.4)',opacity:0},{transform:'scale(.7)',opacity:1,offset:.2},{transform:'scale(1.8)',opacity:0}],{duration:390,delay:270,fill:'both'});
+      const bulb=find('.bb-bulb');bulb.style.transformBox='fill-box';bulb.style.transformOrigin='bottom center';
+      bulb.animate([{transform:'scaleX(1)'},{transform:'scaleX(.75)',offset:.3},{transform:'scaleX(1)'}],{duration:310});
+    }
+    window.setTimeout(()=>layer.remove(),720);
+  }
+  function animateWash(action) {
+    if (!['prime','fill','discard','empty'].includes(action)) return;
+    endFillingAnimation();
+    const prime = action === 'prime', drawingWater = action === 'fill';
+    const fresh = prime || drawingWater;
+    const start = prime ? bayPoint(96,75) : anchors[drawingWater?'water':'waste'];
+    const contact = fresh ? bayPoint(117,115) : bayPoint(227,57);
+    const layer = document.createElementNS(ns,'g');
+    const ripple = document.createElementNS(ns,'ellipse');
+    layer.setAttribute('transform','translate('+start.x+' '+start.y+')');
+    ripple.setAttribute('cx',contact.x-start.x);
+    ripple.setAttribute('cy',contact.y-start.y);
+    ripple.setAttribute('rx','11');ripple.setAttribute('ry','3.3');
+    ripple.setAttribute('fill','none');ripple.setAttribute('stroke',fresh?'#40899c':'#8f7b50');
+    ripple.setAttribute('stroke-width','1.5');
+    layer.append(ripple);
+    const motion = typeof ripple.animate === 'function' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (drawingWater && motion) {
+      const rise = [{transform:'translateY(80px)'},{transform:'translateY(0px)'}];
+      fillingAnimations = [loaded,meniscus].map(part=>part.animate(rise,{duration:550,easing:'ease-out'}));
+    }
+    if (!drawingWater) {
+      const jet = document.createElementNS(ns,'path');
+      const height = contact.y-start.y;
+      jet.setAttribute('d',prime?'M0 0 Q3 22 '+(contact.x-start.x)+' '+height:'M0 0 Q1 7 0 '+height);
+      jet.setAttribute('fill','none');jet.setAttribute('stroke',prime?'#3896af':action==='empty'?'#68a7b6':'#9aa9a2');
+      jet.setAttribute('stroke-width','2.7');jet.setAttribute('stroke-linecap','round');
+      layer.append(jet);
+      if (motion) {
+        jet.setAttribute('stroke-dasharray',height+' '+height);
+        jet.animate([{strokeDashoffset:String(height),opacity:.7},{strokeDashoffset:'0',opacity:1,offset:.27},
+          {strokeDashoffset:'0',opacity:1,offset:.72},{strokeDashoffset:String(-height),opacity:0}],{duration:570,fill:'forwards'});
+      }
+    }
+    effectLayer.append(layer);
+    if (motion) {
+      ripple.style.transformBox='fill-box';ripple.style.transformOrigin='center';
+      ripple.animate([{transform:'scale(.3)',opacity:0},{transform:'scale(.65)',opacity:1,offset:.3},
+        {transform:'scale(1.8)',opacity:0}],{duration:620,fill:'forwards'});
+    }
+    window.setTimeout(()=>layer.remove(),670);
+  }
+  updateLayout(host.clientWidth || desktop.width);
+  if (typeof ResizeObserver !== 'undefined') {
+    const observer=new ResizeObserver(entries=>updateLayout(entries[0].contentRect.width));
+    observer.observe(host);
+  } else if (window.addEventListener) {
+    window.addEventListener('resize',()=>updateLayout(host.clientWidth || desktop.width));
+  }
+  resetTool();
+  return {render,animateDose,animateWash,resetTool};
+}
+</script><script>(() => {
+  'use strict';
+  const id = key => document.getElementById(key);
+  const state = BufferLab.create();
+  const glasbert = createBufferGlasbert(id('glasbert'));
+  const bench = createBufferBench(id('bench'), aim, aim, () => aim(null, 'drag'));
+  const liquidName = {acid:'Salzsäure', base:'Natriumhydroxid-Lösung', water:'Spülwasser'};
+  const reagentShort = {acid:'HCl', base:'NaOH'};
+  const positions = {acid:'Flasche · HCl',base:'Flasche · NaOH',top:'Vergleichsfeld',left:'Links unten',right:'Rechts unten',water:'Spülschale',waste:'Abfallbecher'};
+  const isWashStation = target => target === 'water' || target === 'waste';
+  const isReagent = target => target === 'acid' || target === 'base';
+  const tabs = [...document.querySelectorAll('[data-index]')];
+  const phases = [...document.querySelectorAll('[data-phase]')];
+  const startMessage = 'Tippe eine Reagenzflasche an oder ziehe die Pipette dorthin.';
+  let message = startMessage;
+  let warning = false;
+  function feedback(result, voice = false) {
+    const recover = warning && result.ok;
+    message = result.message;
+    warning = !result.ok;
+    if (warning || voice || recover) glasbert.say(message, warning ? 'warning' : 'normal');
+  }
+  function fill() {
+    const result = BufferLab.fill(state);
+    if (result.ok) result.message += ' Führe die Spitze zu einem unteren Feld.';
+    feedback(result);
+    render();
+  }
+  function dispense() {
+    const result = BufferLab.dispense(state);
+    if (result.ok) {
+      bench.animateDose();
+      const v = BufferLab.view(state);
+      if (v.readOnly) result.message = v.phase === 'A'
+        ? 'Teil A ist fertig. Vergleiche die Felder, bevor du Teil B beginnst.'
+        : 'Teil B ist fertig. Du kannst die Ergebnisse der Schalen und Versuchsteile vergleichen.';
+      else if (!v.loaded) result.message += ' Spüle die Pipette vor dem Reagenzwechsel an der Spülstation.';
+    }
+    const v = BufferLab.view(state);
+    feedback(result, result.ok && v.readOnly);
+    render();
+  }
+  function wash() {
+    const result = BufferLab.wash(state);
+    feedback(result, true);
+    render();
+    if (result.ok) bench.animateWash(result.animation);
+  }
+  function useStation(key) {
+    if (isWashStation(key)) wash();
+    else if (isReagent(key)) fill();
+    else dispense();
+  }
+  function aim(key, origin) {
+    if (key === 'rinseBottle') {
+      const result = BufferLab.primeRinse(state);
+      feedback(result);
+      render();
+      if (result.ok) bench.animateWash(result.animation);
+      return;
+    }
+    const old = BufferLab.view(state);
+    if (key !== null && old.target === key && origin === 'tap') {
+      if (!old.readOnly || isWashStation(key)) useStation(key);
+      return;
+    }
+    const result = BufferLab.aim(state,key);
+    if (result.ok) {
+      if (key === 'water') {
+        if (old.loaded) result.message = 'Entleere die Pipette zuerst in den Abfallbecher.';
+        else if (old.rinsePortion) result.message = 'Die Spitze liegt in der gefüllten Spülschale. Tippe die Schale erneut an, um Wasser aufzuziehen.';
+        else result.message = 'Die Spülschale ist leer. Tippe die Spritzflasche an, um destilliertes Wasser in die Schale zu geben.';
+      } else if (key === 'waste') {
+        result.message += old.loaded ? ' Tippe zum Entleeren erneut auf den Becher.'
+          : old.flask ? ' Die Pipette ist leer. Zum Spülen brauchst du eine frische Portion destilliertes Wasser in der Spülschale.' : ' Die Pipette ist bereits leer und sauber.';
+      } else if (old.readOnly) {
+        result.message = 'Dieser Versuchsteil ist abgeschlossen. Vergleiche die drei Felder.';
+      } else if (isReagent(key)) {
+        result.message += ' Tippe zum Aufziehen erneut auf die Flasche.';
+      } else if (key === 'left' || key === 'right') {
+        result.message += old.phase === 'A' ? ' Jeder weitere Tipp gibt einen Tropfen ab.' : ' Jeder weitere Tipp gibt 0,5 mL ab.';
+      }
+    }
+    feedback(result);
+    render();
+  }
+  function showPhase(phase) {
+    const result = BufferLab.selectPhase(state,phase);
+    if (result.ok) {
+      bench.resetTool();
+      const v = BufferLab.view(state);
+      result.message = v.readOnly ? ('Teil ' + phase + ' ist abgeschlossen. Vergleiche die drei Felder.')
+        : (v.target ? 'Die Pipette steht wieder an der zuletzt gewählten Position.' : startMessage);
+    }
+    feedback(result);
+    if (result.ok) {
+      const v = BufferLab.view(state);
+      glasbert.say(v.readOnly ? 'Vergleiche die beiden unteren Felder mit der Probe oben.'
+        : phase === 'B' ? 'Mit der Messpipette dosierst du in Schritten von 0,5 mL. Beobachte die Probe nach jeder Zugabe.'
+        : 'Die obere Vergleichsprobe zeigt dir die Ausgangsfarbe dieser Lösung.');
+    }
+    render();
+  }
+  function fieldText(v, side) {
+    const assignment = v.assigned[side];
+    const sideName = side === 'left' ? 'Links unten' : 'Rechts unten';
+    id(side+'-label').textContent = assignment ? sideName + ' · ' + reagentShort[assignment] : sideName;
+    const n = v.doses[side];
+    id(side+'-amount').textContent = v.phase === 'A'
+      ? n + ' / 5 Tropfen'
+      : (n / 2).toLocaleString('de-DE', {minimumFractionDigits:1}) + ' / 2,5 mL';
+  }
+  function render() {
+    const v = BufferLab.view(state);
+    bench.render(v);
+    tabs.forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.index) === v.index)));
+    phases.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.phase === v.phase)));
+    id('station-id').textContent = 'Petrischale ' + (v.index+1);
+    id('station-title').textContent = v.solution;
+    id('task').textContent = v.phase === 'A'
+      ? 'Gib fünf Tropfen Salzsäure in ein unteres Feld und fünf Tropfen Natriumhydroxid-Lösung in das andere. Du wählst die Seiten.'
+      : 'Gib in dieselben Felder jeweils weitere 2,5 mL der zugeordneten Lösung. Beobachte beide Felder schon während der Zugabe.';
+    fieldText(v,'left'); fieldText(v,'right');
+    id('toolname').textContent = v.phase === 'A' ? 'Tropfpipette' : 'Messpipette';
+    id('volume').textContent = v.loaded ? v.amountText : 'leer';
+    id('content').textContent = v.loaded ? liquidName[v.flask] : (v.flask ? 'leer · benutzt' : 'leer · sauber');
+    id('position').textContent = positions[v.target] || 'frei';
+    document.querySelectorAll('.gauge b').forEach((b,i)=>b.classList.toggle('filled',i<v.loaded));
+    let label = 'Flasche wählen';
+    let disabled = !v.target;
+    let icon = '#drop';
+    if (v.target === 'water') {
+      label = v.flask === 'water' ? 'Spülwasser aufgezogen' : 'Spülwasser aufziehen';
+      disabled = v.flask === 'water';
+      icon = '#wash';
+    } else if (v.target === 'waste') {
+      label = !v.loaded ? 'Pipette leer' : (v.flask === 'water' ? 'Spülwasser entleeren' : 'Reagenzrest entleeren');
+      disabled = !v.loaded;
+      icon = '#wash';
+    } else if (v.readOnly) {
+      if (v.phase === 'A') {label = v.bDone ? 'Teil B ansehen' : 'Zu Teil B'; disabled=false; icon='#arrow';}
+      else {label='Teil B abgeschlossen'; disabled=true;}
+    } else if (isReagent(v.target)) {
+      const isFull = v.loaded === 5 && v.flask === v.target;
+      label = isFull ? 'Pipette gefüllt' : 'Lösung aufziehen'; disabled=isFull;
+    } else if (v.target) {
+      label = v.phase==='A' ? '1 Tropfen abgeben' : '0,5 mL abgeben';
+    }
+    id('action-label').textContent=label;
+    id('action').querySelector('use').setAttribute('href',icon);
+    id('action').disabled=disabled;
+    id('operation').textContent=message;
+    id('operation').classList.toggle('warn',warning);
+  }
+  tabs.forEach(b=>b.addEventListener('click',()=>{
+    const next=Number(b.dataset.index);
+    if (next===state.index) return;
+    BufferLab.selectExperiment(state,next);
+    bench.resetTool();
+    const v=BufferLab.view(state);
+    message=v.readOnly?'Dieser Versuchsteil ist abgeschlossen. Vergleiche die drei Felder.':(v.target?'Setze deinen Versuch an der gewählten Schale fort.':startMessage);
+    warning=false;
+    glasbert.say('Du arbeitest mit der ' + v.solution + '. Das obere Feld ist deine Vergleichsprobe.');
+    render();
+  }));
+  phases.forEach(b=>b.addEventListener('click',()=>showPhase(b.dataset.phase)));
+  id('action').addEventListener('click',()=>{
+    const v=BufferLab.view(state);
+    if (v.readOnly && !isWashStation(v.target) && v.phase==='A') showPhase('B');
+    else if(v.target) useStation(v.target);
+  });
+  id('guide').addEventListener('click',()=>id('guide-dialog').showModal());
+  id('reset').addEventListener('click',()=>{
+    id('reset-text').textContent='Die Zugaben in beiden Teilen von Versuch '+(state.index+1)+' werden zurückgesetzt. Die anderen Schalen behalten ihren Stand.';
+    id('reset-dialog').showModal();
+  });
+  document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
+  id('confirm-reset').addEventListener('click',()=>{
+    BufferLab.restart(state);bench.resetTool();glasbert.greet();message=startMessage;warning=false;
+    id('reset-dialog').close();render();
+  });
+  render();
+})();
+</script>
+</body></html>
